@@ -94,7 +94,12 @@ export const createTransaction = async (
       }
     );
 
-    const data = await response.json();
+    interface MidtransResponse {
+      token: string;
+      redirect_url: string;
+    }
+
+    const data = (await response.json()) as MidtransResponse;
 
     if (response.status !== 201) {
       return res.status(500).json({
